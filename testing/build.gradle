@@ -20,11 +20,11 @@ task publishTestingJavadoc(type: Javadoc) {
 publishing {
 	publications {
 		jqwikTesting(MavenPublication) {
-			groupId = 'net.jqwik'
+			groupId = 'io.github.eoliphan'
 			artifactId = 'jqwik-testing'
 			from components.java
 			pom {
-				groupId = 'net.jqwik'
+				groupId = 'io.github.eoliphan'
 				name = 'jqwik-testing'
 				description = project.description
 				url = 'https://jqwik.net/'

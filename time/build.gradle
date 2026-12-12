@@ -20,11 +20,11 @@ task publishTimeJavadoc(type: Javadoc) {
 publishing {
 	publications {
 		jqwikTime(MavenPublication) {
-			groupId = 'net.jqwik'
+			groupId = 'io.github.eoliphan'
 			artifactId = 'jqwik-time'
 			from components.java
 			pom {
-				groupId = 'net.jqwik'
+				groupId = 'io.github.eoliphan'
 				name = 'jqwik-time'
 				description = project.description
 				url = 'https://jqwik.net/'

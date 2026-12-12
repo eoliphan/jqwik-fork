@@ -33,11 +33,11 @@ task publishDokka(type: Copy) {
 publishing {
 	publications {
 		jqwikKotlin(MavenPublication) {
-			groupId = 'net.jqwik'
+			groupId = 'io.github.eoliphan'
 			artifactId = 'jqwik-kotlin'
 			from components.java
 			pom {
-				groupId = 'net.jqwik'
+				groupId = 'io.github.eoliphan'
 				name = 'jqwik-kotlin'
 				description = project.description
 				url = 'https://jqwik.net/'

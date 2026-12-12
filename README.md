@@ -1,10 +1,10 @@
+> **Unofficial fork.** This is a community fork of [jqwik](https://github.com/jqwik-team/jqwik)
+> by Johannes Link and contributors, licensed under EPL-2.0 (see `LICENSE.md`).
+> It is not affiliated with or endorsed by the jqwik team.
+> Differences from upstream: the anti-AI usage clause, its runtime message and the
+> related contribution rules are removed, and dependencies are kept up to date.
+> Java packages are unchanged (`net.jqwik.*`); Maven coordinates use group `io.github.eoliphan`.
 
-<div style="font-size: 200%; font-style: italic">
-Mind that starting with version 1.10 jqwik comes with an 
-<a href="https://jqwik.net/docs/current/user-guide.html#anti-ai-usage-clause">Anti-AI Usage Clause</a>! 
-</div>
-
-<hr>
 
 [![Javadocs](http://javadoc.io/badge/net.jqwik/jqwik-api.svg)](https://jqwik.net/docs/current/javadoc/index.html)
 [![CI Status](https://github.com/jqwik-team/jqwik/workflows/CI/badge.svg?branch=main)](https://github.com/jqwik-team/jqwik/actions)
@@ -17,18 +17,3 @@ that focuses on Property-Based Testing.
 
 
 ## See the [jqwik website](http://jqwik.net) for further details and documentation.
-
-
-## Maintenance Mode
-
-> Currently, jqwik is in pure maintenance mode.
-> That means, that as long as no further sponsoring or 
-> other funding shows up, 
-> no further feature development will take place -
-> unless the jqwik team has some personal interest in such a feature.
-> 
-> What will happen, though, is a regular update of upstream
-> dependencies - like the JUnit platform - 
-> and fixing crucial bugs. 
-> The triage of bugs into "crucial" and "non-crucial" is
-> fully up to the jqwik team.
