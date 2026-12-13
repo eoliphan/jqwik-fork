@@ -44,7 +44,7 @@ ext {
 	kotestVersion = '5.9.1'
 	jspecifyVersion = '1.0.0'
 	moduleName = 'net.jqwik'
-	jqwikVersion = '2.0.0-SNAPSHOT'
+	jqwikVersion = '1.11.0-SNAPSHOT'
 	isSnapshotRelease = isSnapshotRelease(jqwikVersion)
 	showStandardStreams = showStandardStreams()
 	javaTargetVersion = javaTargetVersion()

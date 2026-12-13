@@ -19,13 +19,15 @@ tasks['publish'].dependsOn(build)
 publishing {
 	repositories {
 		maven {
-			name = 'GitHubPackages'
-			// Credentials: in CI the workflow provides GITHUB_ACTOR and GITHUB_TOKEN.
-			// Locally put gpr.user and gpr.key (a token with write:packages) in ~/.gradle/gradle.properties
-			url = uri('https://maven.pkg.github.com/eoliphan/jqwik-fork')
+			name = 'CentralPortal'
+			// Staging API of the Central Portal. After the upload, signalPublishToCentral.sh
+			// moves the deployment into the portal. Credentials are a portal user token:
+			// in CI from MAVEN_CENTRAL_USERNAME and MAVEN_CENTRAL_PASSWORD,
+			// locally as centralUsername and centralPassword in ~/.gradle/gradle.properties.
+			url = uri('https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/')
 			credentials {
-				username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
-				password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN')
+				username = project.findProperty('centralUsername') ?: System.getenv('MAVEN_CENTRAL_USERNAME')
+				password = project.findProperty('centralPassword') ?: System.getenv('MAVEN_CENTRAL_PASSWORD')
 			}
 		}
 	}

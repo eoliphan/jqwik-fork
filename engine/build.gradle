@@ -52,7 +52,11 @@ publishing {
 }
 
 signing {
-	if (!isSnapshotRelease && project.hasProperty('signing.keyId')) {
+	def inMemoryKey = System.getenv('SIGNING_KEY')
+	if (!isSnapshotRelease && (inMemoryKey || project.hasProperty('signing.keyId'))) {
+		if (inMemoryKey) {
+			useInMemoryPgpKeys(inMemoryKey, System.getenv('SIGNING_PASSWORD'))
+		}
 		sign publishing.publications.jqwikEngine
 	}
 }

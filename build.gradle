@@ -40,5 +40,5 @@ allprojects {
 tasks.register("publish") {
 	subprojects.each { dependsOn("${it.name}:publish") }
 	group = "Publishing"
-	description = "Publishes all publications in this project to GitHub Packages."
+	description = "Publishes all publications in this project to Maven Central (staging API)."
 }
