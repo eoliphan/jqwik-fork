@@ -31,7 +31,11 @@ static def javaTargetVersion() {
 }
 
 ext {
+	// Version the fork is tested with
 	junitPlatformVersion = '6.1.3'
+	// Lowest JUnit Platform version the fork supports. It is the version published in the metadata,
+	// so that the fork never raises the JUnit version of a consumer.
+	junitPlatformMinVersion = '6.0.3'
 	junitJupiterVersion = '6.1.3'
 	apiGuardianVersion = '1.1.2'
 	opentest4jVersion = '1.3.0'

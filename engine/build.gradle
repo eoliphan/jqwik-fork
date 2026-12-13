@@ -89,8 +89,8 @@ test {
 dependencies {
 	api(project(":api"))
 	api("org.opentest4j:opentest4j:${opentest4jVersion}")
-	api("org.junit.platform:junit-platform-commons:${junitPlatformVersion}")
-	implementation("org.junit.platform:junit-platform-engine:${junitPlatformVersion}")
+	api("org.junit.platform:junit-platform-commons:${junitPlatformMinVersion}")
+	implementation("org.junit.platform:junit-platform-engine:${junitPlatformMinVersion}")
 
 	testImplementation(project(":testing"))
 

@@ -65,3 +65,36 @@ tasks.withType(Javadoc) {
 //		options.compilerArgs << '-Xlint:unchecked'
 //		options.deprecation = true
 //	}
+
+// Each fork module also provides the capability of the upstream module with the same artifact id.
+// Gradle then reports a conflict when a build gets both io.github.eoliphan:jqwik-* and net.jqwik:jqwik-*,
+// instead of putting two copies of the net.jqwik.* classes on the classpath.
+// The default capability (group:project name) stays in the build, because project dependencies use it.
+// It is removed from the published module metadata.
+afterEvaluate {
+	def publication = project.extensions.findByName('publishing')?.publications?.withType(MavenPublication)?.find { true }
+	if (publication != null) {
+		def artifact = publication.artifactId
+		['apiElements', 'runtimeElements'].each { name ->
+			configurations.named(name) {
+				outgoing {
+					capability("${project.group}:${project.name}:${project.version}")
+					capability("io.github.eoliphan:${artifact}:${project.version}")
+					capability("net.jqwik:${artifact}:${project.version}")
+				}
+			}
+		}
+		tasks.withType(GenerateModuleMetadata).configureEach {
+			doLast {
+				def file = outputFile.get().asFile
+				def json = new groovy.json.JsonSlurper().parse(file)
+				json.variants.each { variant ->
+					if (variant.capabilities) {
+						variant.capabilities = variant.capabilities.findAll { !(it.group == project.group && it.name == project.name && it.name != artifact) }
+					}
+				}
+				file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+			}
+		}
+	}
+}
