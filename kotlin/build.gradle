@@ -50,8 +50,13 @@ publishing {
 				developers {
 					developer {
 						id = 'jlink'
-						name = 'Johannes Link'
-						email = 'business@johanneslink.net'
+						name = 'Johannes Link (original author)'
+						url = 'https://github.com/jlink'
+					}
+					developer {
+						id = 'eoliphan'
+						name = 'eoliphan'
+						url = 'https://github.com/eoliphan'
 					}
 				}
 				scm {
