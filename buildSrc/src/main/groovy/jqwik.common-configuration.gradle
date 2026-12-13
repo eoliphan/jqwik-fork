@@ -19,39 +19,14 @@ tasks['publish'].dependsOn(build)
 publishing {
 	repositories {
 		maven {
-			// hint: credentials are in ~/.gradle/gradle.properties
-			// Since June 2025 there is a new portal which requires new tokens
-			def repoUsername = project.hasProperty('portalTokenUsername') ? project.portalTokenUsername : ''
-			def repoPassword = project.hasProperty('portalTokenPassword') ? project.portalTokenPassword : ''
-
+			name = 'GitHubPackages'
+			// Credentials: in CI the workflow provides GITHUB_ACTOR and GITHUB_TOKEN.
+			// Locally put gpr.user and gpr.key (a token with write:packages) in ~/.gradle/gradle.properties
+			url = uri('https://maven.pkg.github.com/eoliphan/jqwik-fork')
 			credentials {
-				username = repoUsername
-				password = repoPassword
+				username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
+				password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN')
 			}
-
-			// Documentation for new publishing mechanism: https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
-			// URLs suggested in https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/#configuring-your-plugin
-
-			// Works but deployments don't show up in https://central.sonatype.com
-			def releasesRepoUrl = "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/"
-
-			// Results in 400 error:
-			// def releasesRepoUrl = "https://ossrh-staging-api.central.sonatype.com/service/local/"
-
-			// Works
-			def snapshotsRepoUrl = "https://central.sonatype.com/repository/maven-snapshots/"
-
-			url = isSnapshotRelease ? snapshotsRepoUrl : releasesRepoUrl
-
-			// Release versions require an additional request to be executed for manual deployments:
-			// (or maybe not; for release 1.10.0 this call produced an error and releasing worked anyway)
-			/*
-			curl -X 'POST' \
-			  'https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/net.jqwik' \
-			  -H 'accept: application/json' \
-			  -H 'Authorization: Bearer <BASE64 token>'
-			*/
-
 		}
 	}
 }

@@ -55,9 +55,9 @@ publishing {
 					}
 				}
 				scm {
-					connection = 'scm:git:git://github.com/jqwik-team/jqwik.git'
-					developerConnection = 'scm:git:git://github.com/jqwik-team/jqwik.git'
-					url = 'https://github.com/jqwik-team/jqwik'
+					connection = 'scm:git:git://github.com/eoliphan/jqwik-fork.git'
+					developerConnection = 'scm:git:git://github.com/eoliphan/jqwik-fork.git'
+					url = 'https://github.com/eoliphan/jqwik-fork'
 				}
 			}
 		}
@@ -65,7 +65,7 @@ publishing {
 }
 
 signing {
-	if (!isSnapshotRelease) {
+	if (!isSnapshotRelease && project.hasProperty('signing.keyId')) {
 		sign publishing.publications.jqwikKotlin
 	}
 }
